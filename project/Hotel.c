@@ -613,9 +613,13 @@ void sortRoomByPrice(Room listroom[], int n){
 
     printf("Da sap xep danh sach phong theo gia giam dan!\n");
 
-    for(int i = 0; i < 70; i++) printf("=");
+    for(int i = 0; i < 70; i++) {
+    	printf("=");
+	}
     printf("\n|%-6s|%-30s|%-20s|%-10s|\n","roomId","typeRoom","price","status");
-    for(int i = 0; i < 70; i++) printf("-");
+    for(int i = 0; i < 70; i++){
+    	printf("-");
+	} 
     printf("\n");
 
     for(int i = 0; i < n; i++){
@@ -775,7 +779,9 @@ void RoomRentalHistory(Booking bookings[], int bookingCount) {
         }
     }
 
-    for (int i = 0; i < 100; i++) printf("=");
+    for (int i = 0; i < 100; i++){
+    	printf("=");
+	}
     printf("\n");
     
     pauseScreen();
