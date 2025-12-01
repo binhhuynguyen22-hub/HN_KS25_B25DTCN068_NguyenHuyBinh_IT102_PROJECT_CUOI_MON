@@ -5,16 +5,14 @@
 #include<stdlib.h>
 #include<ctype.h>
 #define MAX 100
+
 typedef struct Room{
     char roomId[10];
     int type;
     double price;
     int status;
-
-    char cusName[50];
-    char checkInDate[11];
-    int days;
 } Room;
+
 typedef struct Booking{
     char bookId[20];
     char roomId[10];
@@ -42,6 +40,7 @@ int readIntegerOption(const char *promt,int min, int max);
 int isValidateDouble(char *str);
 double readDoublePrice(const char *promt,double min);
 int stringToInt(char *str, int start, int length);
+
 int main()
 {
     int op;
@@ -71,23 +70,23 @@ int main()
         switch(op){
             case 1: addRoom(listroom, &Count);
             	pauseScreen();
-				break;
+			break;
             case 2: updateRoom(listroom, Count); 
             	pauseScreen();
-				break;
+			break;
             case 3: maintenanceRoom(listroom,Count);
-				break;
+			break;
             case 4: displayRoom(listroom,Count);
-				break;
+			break;
             case 5: searchRoomByType(listroom,Count);
-				break;
+			break;
             case 6: sortRoomByPrice(listroom, Count);
     			pauseScreen();
-				break;
+			break;
             case 7: checkIn(listroom, Count, bookings, &bookingCount);
-				break;
+			break;
             case 8: RoomRentalHistory(bookings, bookingCount);
-				break;
+			break;
             case 9:
                 printf("cam on da su dung, hen gap lai ban!!!");
                 exit(0);
@@ -97,11 +96,13 @@ int main()
         }
     } while(op != 9);
 }
+
 void pauseScreen(){
 	printf("nhap enter de tiep tuc...");
 	int c;
-	while((c = getchar()) != '\n' && c != EOF);//end of file eof=-1 used to xóa buffer
+	while((c = getchar()) != '\n' && c != EOF);
 }
+
 void value(Room listroom[], int *n){
     Room Data[7] = {
         {"101", 1, 150000, 0},
@@ -118,6 +119,7 @@ void value(Room listroom[], int *n){
         listroom[i] = Data[i];
     }
 }
+
 int isValidateDouble(char *str){
     if(strlen(str) == 0) return 0;
 
@@ -140,6 +142,7 @@ int isValidateDouble(char *str){
     }
     return 1;
 }
+
 double readDoublePrice(const char *promt, double min){
     char buffer[50];
     double number;
@@ -174,6 +177,7 @@ double readDoublePrice(const char *promt, double min){
 
     return number;
 }
+
 int isValidateInteger(char *str){
 	if(strlen(str)==0){
 		return 0;
@@ -192,6 +196,7 @@ int isValidateInteger(char *str){
 	}
 	return 1;
 }
+
 int readIntegertype(const char *promt,int min, int max){
     char buffer[50];
     int number;
@@ -223,6 +228,7 @@ int readIntegertype(const char *promt,int min, int max){
 
     return number;
 }
+
 int readIntegerStatus(const char *promt,int min, int max){
     char buffer[50];
     int number;
@@ -254,6 +260,7 @@ int readIntegerStatus(const char *promt,int min, int max){
 
     return number;
 }
+
 int stringToInt(char *str, int start, int length) {
     int result = 0;
     for (int i = start; i < start + length; i++) {
@@ -262,6 +269,7 @@ int stringToInt(char *str, int start, int length) {
     }
     return result;
 }
+
 int isValidDate(char *date) {
     if (strlen(date) != 10) return 0;
     if (date[2] != '/' || date[5] != '/') {
@@ -282,7 +290,7 @@ int isValidDate(char *date) {
     int year = stringToInt(date, 6, 4);
 
     if (day < 1 || day > 31) {
-    return 0;	
+    return 0;
 	}
 	
     if (month < 1 || month > 12) {
@@ -290,9 +298,8 @@ int isValidDate(char *date) {
 	}
 
     if (year < 1900 || year > 2100) {
-    return 0;	
+    return 0;
 	}
-
 
     int daysInMonth[] = {0,31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
@@ -338,15 +345,16 @@ int readIntegerOption(const char *promt,int min, int max){
 
     return number;
 }
+
 void addRoom(Room listroom[], int *n) {
 	int i=*n;
 	if(i >= MAX) {
-    printf("Da day, khong the them!\n");
-    return;
-}
+        printf("Da day, khong the them!\n");
+        return;
+    }
     printf("\nTHEM PHONG MOI\n");
 
-    int exists;// flag
+    int exists;
     do {
         exists = 0;
         printf("Nhap ma phong: ");
@@ -369,17 +377,9 @@ void addRoom(Room listroom[], int *n) {
             printf("Loi: Phong %s da ton tai!\n", listroom[i].roomId);
 
     } while(strlen(listroom[i].roomId) == 0 || exists);
-		listroom[i].type=readIntegertype("moi ban nhap vao loai phong(1: Don, 2:Doi): ",1,2);
-
-//    do {
-//        printf("Nhap gia phong moi dem: ");
-//        scanf("%lf", &listroom[i].price); 
-//		getchar();
-//        if(listroom[i].price <= 0)
-//            printf("Loi: Gia phong phai lon hon 0!\n");
-//    } while(listroom[i].price <= 0);
-		listroom[i].price=readDoublePrice("Moi ban nhap vao gia: ",0.01);
-
+    
+	listroom[i].type=readIntegertype("moi ban nhap vao loai phong(1: Don, 2:Doi): ",1,2);
+	listroom[i].price=readDoublePrice("Moi ban nhap vao gia: ",0.01);
     listroom[i].status = 0;
 
     listroom[*n] = listroom[i];
@@ -387,6 +387,7 @@ void addRoom(Room listroom[], int *n) {
 
     printf("Them phong %s thanh cong! phong da duoc tao voi trang thai trong\n", listroom[i].roomId);
 }
+
 void updateRoom(Room listroom[], int n) {
     char id[10];
     printf("\nCAP NHAT PHONG\n");
@@ -425,6 +426,7 @@ void updateRoom(Room listroom[], int n) {
 
     printf("Khong tim thay phong [%s]!\n", id);
 }
+
 void maintenanceRoom(Room listroom[],int n){
 	if(n==0){
 		printf("hien tai khong co phong!\n");
@@ -452,9 +454,10 @@ void maintenanceRoom(Room listroom[],int n){
 		}
 		if(!found){
 			printf("phong khong ton tai\n");
-		}
+			}
 	}while(!found);
 }
+
 void displayRoom(Room listroom[], int n){
     if(n == 0){
         printf("Khong co phong trong danh sach de hien thi\n");
@@ -482,7 +485,6 @@ void displayRoom(Room listroom[], int n){
             printf("|%-6s|", listroom[i].roomId);
             
             if(listroom[i].type == 1){
-            	
             	printf("%-30s|", "Don");
 			}
             else{
@@ -493,15 +495,12 @@ void displayRoom(Room listroom[], int n){
             if(listroom[i].status == 0){
             	printf("%-10s|\n", "Trong");
 			}
-                
             else if(listroom[i].status == 1){
-            	 printf("%-10s|\n", "Dang thue");
+            	printf("%-10s|\n", "Dang thue");
 			}
-               
             else{
             	printf("%-10s|\n", "Bao tri");
 			}
-                
         }
         
         for(int i = 0; i < 70; i++) printf("-");
@@ -521,27 +520,28 @@ void displayRoom(Room listroom[], int n){
 		if(strlen(input) == 0){
     		if(page < totalPage - 1){
         	page++;
-    	} else {
-        printf("\nDa den trang cuoi! Nhan Enter de thoat...");
-        getchar();
-        break;
-   			}
+    	    } else {
+                printf("\nDa den trang cuoi! Nhan Enter de thoat...");
+                getchar();
+                break;
+    		}
 		}
 		else if(strcmp(input, "q")==0||strcmp(input, "Q") == 0){
     		break;
 		}
 		else{
-    	int choosePage = atoi(input);
-    	if(choosePage >= 1 && choosePage <= totalPage){
-        page = choosePage - 1;
+    	    int choosePage = atoi(input);
+    	    if(choosePage >= 1 && choosePage <= totalPage){
+                page = choosePage - 1;
     		}
-    	else{
-        printf("\nLua chon khong hop le! Nhan Enter de thu lai...");
-        while(getchar() != '\n');
-    		}
+    	    else{
+                printf("\nLua chon khong hop le! Nhan Enter de thu lai...");
+                while(getchar() != '\n');
+    	    }
 		}
 	}
 }
+
 void searchRoomByType(Room listroom[], int n){
     if(n == 0){
         printf("Khong co phong de tim!\n");
@@ -554,14 +554,12 @@ void searchRoomByType(Room listroom[], int n){
     int found = 0;
 
     for(int i = 0; i < 70; i++){
-    	
     	printf("=");
 	} 
     printf("\n|%-6s|%-30s|%-20s|%-10s|\n","roomId","typeRoom","price","status");
     for(int i = 0; i < 70; i++){
-    	
     	printf("-");
-	}	
+	}    
     printf("\n");
 
     for(int i = 0; i < n; i++){
@@ -595,6 +593,7 @@ void searchRoomByType(Room listroom[], int n){
 
     pauseScreen();
 }
+
 void sortRoomByPrice(Room listroom[], int n){
     if(n == 0){
         printf("Khong co phong de sap xep!\n");
@@ -604,7 +603,7 @@ void sortRoomByPrice(Room listroom[], int n){
     Room temp;
     for(int i = 0; i < n - 1; i++){
         for(int j = i + 1; j < n; j++){
-            if(listroom[i].price < listroom[j].price){ // gi?m d?n
+            if(listroom[i].price < listroom[j].price){
                 temp = listroom[i];
                 listroom[i] = listroom[j];
                 listroom[j] = temp;
@@ -624,26 +623,21 @@ void sortRoomByPrice(Room listroom[], int n){
         if(listroom[i].type == 1){
         	printf("%-30s|", "Don");
 		}
-            
         else{
         	printf("%-30s|", "Doi");
 		}
-            
 
         printf("%-20.2lf|", listroom[i].price);
 
         if(listroom[i].status == 0){
         	printf("%-10s|\n", "Trong");
 		}
-            
         else if(listroom[i].status == 1){
         	printf("%-10s|\n", "Dang thue");
 		}
-            
         else{
-        	 printf("%-10s|\n", "Bao tri");
+        	printf("%-10s|\n", "Bao tri");
 		}
-           
     }
 
     for(int i = 0; i < 70; i++) printf("-");
@@ -688,10 +682,10 @@ void checkIn(Room listroom[], int n, Booking bookings[], int *bookingCount) {
         return;
     }
 
-    char cusName[50];
+    char customerName[50];
     printf("Nhap ten khach hang: ");
-    fgets(cusName, sizeof(cusName), stdin);
-    cusName[strcspn(cusName, "\n")] = '\0';
+    fgets(customerName, sizeof(customerName), stdin);
+    customerName[strcspn(customerName, "\n")] = '\0';
 
     int validDate = 0;
     char checkInDate[11];
@@ -716,36 +710,34 @@ void checkIn(Room listroom[], int n, Booking bookings[], int *bookingCount) {
 	strcpy(bookId, "MA");
 	strcat(bookId, listroom[found].roomId);
 
-	listroom[found].status = 1;
-	strcpy(listroom[found].cusName, cusName);
-	strcpy(listroom[found].checkInDate, checkInDate);
-	listroom[found].days = days;
+    listroom[found].status = 1;
 
-	strcpy(bookings[*bookingCount].checkInDate, checkInDate);
-	strcpy(bookings[*bookingCount].bookId, bookId);
-	strcpy(bookings[*bookingCount].roomId, listroom[found].roomId);
-	strcpy(bookings[*bookingCount].customerName, cusName);
-	bookings[*bookingCount].days = days;
-	bookings[*bookingCount].totalCost = totalCost;
-	(*bookingCount)++;
+    strcpy(bookings[*bookingCount].bookId, bookId);
+    strcpy(bookings[*bookingCount].roomId, listroom[found].roomId);
+    strcpy(bookings[*bookingCount].customerName, customerName);
+    strcpy(bookings[*bookingCount].checkInDate, checkInDate);
+    bookings[*bookingCount].days = days;
+    bookings[*bookingCount].totalCost = totalCost;
+    (*bookingCount)++;
 
     printf("Check-in thanh cong, ma dat phong: %s\n", bookId);
 
     printf("\n===== HOA DON CHECK-IN =====\n");
     printf("Ma booking: %s\n", bookId);
     printf("Phong     : %s\n", listroom[found].roomId);
-    printf("Khach     : %s\n", listroom[found].cusName);
-    printf("Ngay nhan : %s\n", listroom[found].checkInDate);
-    printf("So ngay   : %d\n", listroom[found].days);
+    printf("Khach     : %s\n", customerName);
+    printf("Ngay nhan : %s\n", checkInDate);
+    printf("So ngay   : %d\n", days);
     printf("Tong tien : %.2lf VND\n", totalCost);
     printf("===========================\n");
-	system("cls");
+    
     pauseScreen();
 }
 
 void RoomRentalHistory(Booking bookings[], int bookingCount) {
     if (bookingCount == 0) {
         printf("Chua co giao dich nao trong he thong!\n");
+        pauseScreen();
         return;
     }
 
@@ -765,23 +757,26 @@ void RoomRentalHistory(Booking bookings[], int bookingCount) {
 
     if (!found) {
         printf("Phong [%s] chua tung co khach thue!\n", roomId);
+        pauseScreen();
         return;
     }
 
-    for (int i = 0; i < 91; i++) printf("=");
-    printf("\n|%-5s|%-15s|%-10s|%-18s|%-15s|%-8s|%-12s|\n",
+    for (int i = 0; i < 100; i++) printf("=");
+    printf("\n|%-5s|%-15s|%-10s|%-20s|%-15s|%-10s|%-15s|\n",
            "STT", "Booking ID", "So phong", "Ten khach","Ngay check in", "So ngay", "Tong tien");
-    for (int i = 0; i < 91; i++) printf("-");
+    for (int i = 0; i < 100; i++) printf("-");
     printf("\n");
 
     int stt = 1;
     for (int i = 0; i < bookingCount; i++) {
         if (strcmp(bookings[i].roomId, roomId) == 0) {
-            printf("|%-5d|%-15s|%-10s|%-18s|%-15s|%-8d|%-12.2lf|\n",stt,bookings[i].bookId,bookings[i].roomId,bookings[i].customerName,bookings[i].checkInDate,bookings[i].days,bookings[i].totalCost);
+            printf("|%-5d|%-15s|%-10s|%-20s|%-15s|%-10d|%-15.2lf|\n",stt,bookings[i].bookId, bookings[i].roomId,bookings[i].customerName,bookings[i].checkInDate,bookings[i].days,bookings[i].totalCost);
             stt++;
         }
     }
 
-    for (int i = 0; i < 91; i++) printf("=");
+    for (int i = 0; i < 100; i++) printf("=");
     printf("\n");
+    
+    pauseScreen();
 }
