@@ -417,7 +417,6 @@ void updateRoom(Room listroom[], int n) {
             
             listroom[i].type = readIntegertype("Moi ban nhap vao loai phong(1: Don, 2:Doi): ", 1, 2);
             listroom[i].price = readDoublePrice("Moi ban nhap vao gia: ", 0.01);
-            listroom[i].status = readIntegerStatus("Nhap vao trang thai phong moi: ", 0, 2);
 
             printf("Cap nhat thong tin phong %s thanh cong!\n", listroom[i].roomId);
             return;
@@ -787,3 +786,4 @@ void RoomRentalHistory(Booking bookings[], int bookingCount) {
     
     pauseScreen();
 }
+
