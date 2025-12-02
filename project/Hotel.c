@@ -482,28 +482,29 @@ void displayRoom(Room listroom[], int n){
         if(end > n) end = n;
         
         for(int i = start; i < end; i++){
-            printf("|%-6s|", listroom[i].roomId);
-            
+            char typeRoom[10], statusRoom[30];
             if(listroom[i].type == 1){
-            	printf("%-30s|", "Don");
+            	strcpy(typeRoom, "Don");
+            }
+            else if(listroom[i].type == 2){
+            	strcpy(typeRoom, "Doi");
 			}
-            else{
-            	printf("%-30s|", "Doi");
-			}
-            printf("%-20.2lf|", listroom[i].price);
-            
             if(listroom[i].status == 0){
-            	printf("%-10s|\n", "Trong");
+            	strcpy(statusRoom, "Trong");
 			}
             else if(listroom[i].status == 1){
-            	printf("%-10s|\n", "Dang thue");
+            	strcpy(statusRoom, "Dang Thue");
 			}
             else{
-            	printf("%-10s|\n", "Bao tri");
+            	strcpy(statusRoom, "Bao Tri");
 			}
-        }
+			printf("|%-6s|%-30s|%-20.2lf|%-10s|\n",listroom[i].roomId,typeRoom,listroom[i].price,statusRoom);
+		
+    }
         
-        for(int i = 0; i < 70; i++) printf("-");
+        for(int i = 0; i < 70; i++) {
+        		printf("-");
+		}
         printf("\n");
         
         printf("\nNhap so trang de chuyen (1-%d)", totalPage);
