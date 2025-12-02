@@ -307,7 +307,7 @@ int isValidDate(char *date) {
         daysInMonth[2] = 29;
     }
 
-    if (day > daysInMonth[month - 1]){
+    if (day > daysInMonth[month]){
     	return 0;
 	} 
 
@@ -526,7 +526,7 @@ void displayRoom(Room listroom[], int n){
                 break;
     		}
 		}
-		else if(strcmp(input, "q")==0||strcmp(input, "Q") == 0){
+		else if(strcmp(input, "q")==0){
     		break;
 		}
 		else{
