@@ -498,7 +498,7 @@ void displayRoom(Room listroom[], int n){
             	strcpy(statusRoom, "Bao Tri");
 			}
 			printf("|%-6s|%-30s|%-20.2lf|%-10s|\n",listroom[i].roomId,typeRoom,listroom[i].price,statusRoom);
-		
+	
     }
         
         for(int i = 0; i < 70; i++) {
@@ -550,7 +550,7 @@ void searchRoomByType(Room listroom[], int n){
     }
 
     int type = readIntegertype("Nhap loai phong can tim (1: Don, 2: Doi): ", 1, 2);
-
+	
     int found = 0;
 
     for(int i = 0; i < 70; i++){
@@ -564,23 +564,25 @@ void searchRoomByType(Room listroom[], int n){
 
     for(int i = 0; i < n; i++){
         if(listroom[i].type == type){
+        	char typeRoom[10], statusRoom[30];
             found = 1;
 
-            printf("|%-6s|", listroom[i].roomId);
-
-            if(listroom[i].type == 1)
-                printf("%-30s|", "Don");
-            else
-                printf("%-30s|", "Doi");
-
-            printf("%-20.2lf|", listroom[i].price);
-
-            if(listroom[i].status == 0)
-                printf("%-10s|\n", "Trong");
-            else if(listroom[i].status == 1)
-                printf("%-10s|\n", "Dang thue");
-            else
-                printf("%-10s|\n", "Bao tri");
+            if(listroom[i].type == 1){
+            	strcpy(typeRoom, "Don");
+            }
+            else if(listroom[i].type == 2){
+            	strcpy(typeRoom, "Doi");
+			}
+            if(listroom[i].status == 0){
+            	strcpy(statusRoom, "Trong");
+			}
+            else if(listroom[i].status == 1){
+            	strcpy(statusRoom, "Dang Thue");
+			}
+            else{
+            	strcpy(statusRoom, "Bao Tri");
+			}
+                printf("|%-6s|%-30s|%-20.2lf|%-10s|\n",listroom[i].roomId,typeRoom,listroom[i].price,statusRoom);
         }
     }
 
@@ -786,4 +788,3 @@ void RoomRentalHistory(Booking bookings[], int bookingCount) {
     
     pauseScreen();
 }
-
